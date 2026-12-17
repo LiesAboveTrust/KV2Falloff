@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "kv2falloff",
+	"version": "${version}",
+	"name": "kv^2 falloff",
+	"description": "Linear drag be gone, but only if you want to.",
+	"authors": [
+		"LiesAboveTrust"
+	],
+	"contact": {
+		"sources": "https://github.com/LiesAboveTrust/kv2falloff"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/kv2falloff/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"liesabovetrust.kv2falloff.KV2Falloff"
+		],
+		"client": [
+			"liesabovetrust.kv2falloff.client.KV2FalloffClient"
+		]
+	},
+	"mixins": [
+		"kv2falloff.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": [ "library" ],
+			"update_checker": false
+		}
+	}
+}
