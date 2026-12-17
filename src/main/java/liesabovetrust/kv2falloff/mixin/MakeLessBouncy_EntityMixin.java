@@ -10,8 +10,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
-public abstract class EntityMixin {
+public abstract class MakeLessBouncy_EntityMixin {
 
+    // I know that it is fun to bounce on a block for eternity, but really?
+    // if you set the terminal velocity to... idk... 100,
+    // you will bounce on a slime block for a long, long, long time.
     @Inject(method = "getBlockBounciness", at = @At("RETURN"), cancellable = true)
     private void liespg$makeBouncyBlocksLessBouncy(Block onBlock, CallbackInfoReturnable<Double> cir) {
         if ((Object) this instanceof LivingEntity living) {

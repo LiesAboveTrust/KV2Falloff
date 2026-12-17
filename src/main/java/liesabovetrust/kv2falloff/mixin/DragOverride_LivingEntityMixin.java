@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin
+public abstract class DragOverride_LivingEntityMixin
         extends Entity
         implements Attackable,
         WaypointTransmitter {
@@ -39,7 +39,7 @@ public abstract class LivingEntityMixin
 
     @Shadow public abstract @Nullable AttributeInstance getAttribute(Holder<Attribute> attribute);
 
-    public LivingEntityMixin(EntityType<?> type, Level level) {
+    public DragOverride_LivingEntityMixin(EntityType<?> type, Level level) {
         super(type, level);
     }
 
