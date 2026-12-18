@@ -43,10 +43,12 @@ public abstract class DragOverride_LivingEntityMixin
         super(type, level);
     }
 
+    @Unique private static final double kv2falloff$MINIMAL_VALUE_IN_ORDER_TO_WORK = 1e-6;
+
     // Redirect instead of WrapOperation because i can't imagine what other mods will change this line, and even if they do, i have no idea how to make it compatible.
     @Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V", ordinal = 1), method = "travelInAir")
-    private void liespg$changeAirDragFormula(LivingEntity instance, double x, double ___y, double z, @Local(name = "movementY") double movementY) {
-        double dragged = this.liespg$getDragged(movementY);
+    private void kv2falloff$changeAirDragFormula(LivingEntity instance, double x, double ___y, double z, @Local(name = "movementY") double movementY) {
+        double dragged = this.kv2falloff$getDragged(movementY);
         if (Double.isFinite(dragged)) {
             instance.setDeltaMovement(x, dragged, z);
         } else {
@@ -55,9 +57,9 @@ public abstract class DragOverride_LivingEntityMixin
     }
 
     // don't ask me how i have found these equations because i will go insane trying to remember how i did it.
-    @Unique public double liespg$getDragged(double y) {
+    @Unique public double kv2falloff$getDragged(double y) {
         double t = this.getAttributeValue(KV2Falloff.TERMINAL_VELOCITY);
-        if (t > 0) {
+        if (t > kv2falloff$MINIMAL_VALUE_IN_ORDER_TO_WORK) {
             if (this.hasEffect(MobEffects.SLOW_FALLING)) t = Math.min(t, 0.5);
             double g = this.getEffectiveGravity();
             double falloff = g / (t * (t + g));
@@ -70,16 +72,16 @@ public abstract class DragOverride_LivingEntityMixin
     }
 
     @WrapMethod(method = "createLivingAttributes")
-    private static AttributeSupplier.Builder liespg$addTerminalVelocityDefaultAttribute(Operation<AttributeSupplier.Builder> original) {
+    private static AttributeSupplier.Builder kv2falloff$addTerminalVelocityDefaultAttribute(Operation<AttributeSupplier.Builder> original) {
         return original.call().add(KV2Falloff.TERMINAL_VELOCITY).add(KV2Falloff.LIMIT_FALL_DAMAGE);
     }
 
     @WrapMethod(method = "calculateFallPower")
-    private double liespg$customFallDamageCalculations(double fallDistance, Operation<Double> original) {
+    private double kv2falloff$customFallDamageCalculations(double fallDistance, Operation<Double> original) {
         AttributeInstance at = this.getAttribute(KV2Falloff.LIMIT_FALL_DAMAGE);
         double value;
         // if you want to turn off fall damage, use something else than setting this attribute to 0.
-        if (at != null && (value = at.getValue()) > 0) return Math.min(original.call(fallDistance), value);
+        if (at != null && (value = at.getValue()) > kv2falloff$MINIMAL_VALUE_IN_ORDER_TO_WORK) return Math.min(original.call(fallDistance), value);
         return original.call(fallDistance);
     }
 }

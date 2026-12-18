@@ -17,14 +17,14 @@ public class KV2Falloff implements ModInitializer {
 
 	public static final Holder<Attribute> TERMINAL_VELOCITY = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id("terminal_velocity"), new RangedAttribute(
 			"terminal_velocity",
-			-1,        // Note: vanilla Minecraft's terminal velocity is 3.92 blocks per tick. Often it is a good place to start.
-			-Double.MAX_VALUE, 	 // everything below zero is ignored so might as well allow every value below zero.
-			Double.MAX_VALUE 	// values above 5 are not recommended, but why limit the creativity.
+			0,       // Note: vanilla Minecraft's terminal velocity is 3.92 blocks per tick. Often it is a good place to start.
+			0,
+			Double.MAX_VALUE 	// values above 5 are not recommended, but why limit the creativity... and chaos.
 	).setSyncable(true).setSentiment(Attribute.Sentiment.NEUTRAL));
 
 	public static final Holder<Attribute> LIMIT_FALL_DAMAGE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id("limit_fall_damage"), new RangedAttribute(
 			"limit_fall_damage",
-			Double.MAX_VALUE,
+			0,
 			0,
 			Double.MAX_VALUE
 	).setSyncable(true).setSentiment(Attribute.Sentiment.NEGATIVE));
