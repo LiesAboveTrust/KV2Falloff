@@ -2,11 +2,11 @@
 
 [Github](https://github.com/LiesAboveTrust/KV2Falloff) | [Modrinth](https://modrinth.com/mod/kv2falloff)
 
-A lightweight library that adds an attribute that allows to replace air drag from linear to squared, which allows for mods and datapacks that modify gravity to have faster
+A lightweight library that adds an attribute that allows to replace air drag from linear to squared, which allows for mods and datapacks that modify gravity to have faster.
 
 ## What is it trying to solve?
 
-In Minecraft, if you ever had an experience in low-gravity enviroments, there is a high likely hood that you've encountered how much air drag is actually affecting your vertical movement. It is a problem since the visual speed of the fall does not always correlate with the actual damage that one might get upon colliding with the ground.
+In Minecraft, if you ever had an experience in low-gravity environments, there is a high likelihood that you've encountered how much air drag is actually affecting your vertical movement. It is a problem since the visual speed of the fall does not always correlate with the actual damage that one might get upon colliding with the ground.
 
 This mod is trying to solve this issue by directly giving the control over the maximum falling speed (terminal velocity) to the modder, as well as making air drag calculations closer to those that are used in real-life physics.
 
@@ -17,7 +17,7 @@ This mod is trying to solve this issue by directly giving the control over the m
 
 In vanilla Minecraft, the drag equation is `force_of_air_drag = kv` where `k` is around `0.02`, and `v` is the vertical speed of the entity.
 
-The real-life drag is approximated with equation `force_of_air_drag ≈ kv^2` where `k` is some known or measured quantity, and `v` is the speed of the object agaist the gas/fluid.
+The real-life drag is approximated with equation `force_of_air_drag ≈ kv^2` where `k` is some known or measured quantity, and `v` is the speed of the object against the gas/fluid.
 
 The mod replaces the Minecraft equation with `kv^2`, but instead of having to play around with `k` variable, the modder can specify the terminal speed that they wish to have. `k` variable is getting set automatically after parsing the `terminal_speed` attribute with help of eldritch differential math equations.
 
@@ -34,11 +34,11 @@ The following graphs are of a player with a terminal velocity equal to `3.92 blo
 
 ## Important things to note:
 
-- The mod does not do anything on it's own. If `terminal_velocity` attribute value is below 0, custom logic does not run.
+- The mod does not do anything on its own. If `terminal_velocity` attribute value is below 0, custom logic does not run.
 
 - Vanilla Minecraft's terminal velocity is 3.92 blocks per tick. It is often a good value when you don't know what terminal velocity you want, you still want the kv^2 logic instead of vanilla's.
 
-- The mod does not replace vanilla Minecraft's fall damage based on distanced travelled, which can cause some visual inconsistencies between how hard the fall seems and how hard it actually is. As a bandage solution, `limit_fall_damage` attribute is added.
+- The mod does not replace vanilla Minecraft's fall damage based on distanced traveled, which can cause some visual inconsistencies between how hard the fall seems and how hard it actually is. As a bandage solution, `limit_fall_damage` attribute is added.
 
 - If terminal velocity is set too high, the `player moved too fast!` check can spontaneously stop the player. This happens presumably because of minor connection lags.
 
@@ -57,7 +57,7 @@ The following graphs are of a player with a terminal velocity equal to `3.92 blo
 1. Find the needed version of the library that you want to use on [Modrinth](https://modrinth.com/mod/kv2falloff/versions).
 2. Open version and scroll down until you find `Developer infornation`.
 3. Follow Modrinth's guide.
-4. (Optional but recommeded) Instead of using `implementation "maven.modrinth:blah:blah"` use `implementation include("maven.modrinth:blah:blah")` to include the library in your mod so players do need to download the library separately.
+4. (Optional but recommended) Instead of using `implementation "maven.modrinth:blah:blah"` use `implementation include("maven.modrinth:blah:blah")` to include the library in your mod so players do need to download the library separately.
 
 The `build.gradle` should look something like this:
 
