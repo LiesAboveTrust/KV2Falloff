@@ -2,9 +2,9 @@
 
 [Github](https://github.com/LiesAboveTrust/KV2Falloff) | [Modrinth](https://modrinth.com/mod/kv2falloff)
 
-A lightweight library that adds an attribute that allows to replace air drag from linear to squared, which allows for mods and datapacks that modify gravity to have faster.
+A lightweight library that adds an attribute that allows to replace air drag equation from a linear to a squared one, allowing enviroments with low-gravity conditions to have a smoother experience.
 
-## What is it trying to solve?
+## What is the mod trying to solve?
 
 In Minecraft, if you ever had an experience in low-gravity environments, there is a high likelihood that you've encountered how much air drag is actually affecting your vertical movement. It is a problem since the visual speed of the fall does not always correlate with the actual damage that one might get upon colliding with the ground.
 
@@ -36,9 +36,9 @@ The following graphs are of a player with a terminal velocity equal to `3.92 blo
 
 - The mod does not do anything on its own. If `terminal_velocity` attribute value is below 0, custom logic does not run.
 
-- Vanilla Minecraft's terminal velocity is 3.92 blocks per tick. It is often a good value when you don't know what terminal velocity you want, you still want the kv^2 logic instead of vanilla's.
+- Vanilla Minecraft's terminal velocity is `3.92 blocks per tick`. It is often a good starting point when you don't know what terminal velocity you want, but do want to get indulged with the new air drag formula.
 
-- The mod does not replace vanilla Minecraft's fall damage based on distanced traveled, which can cause some visual inconsistencies between how hard the fall seems and how hard it actually is. As a bandage solution, `limit_fall_damage` attribute is added.
+- The mod does not replace vanilla Minecraft's fall damage based on distanced traveled, which can cause some visual inconsistencies between how hard the fall seems and how hard it actually is when `terminal_velocity` is set to a low value like `0.5`. As a bandage solution, `limit_fall_damage` attribute is added.
 
 - If terminal velocity is set too high, the `player moved too fast!` check can spontaneously stop the player. This happens presumably because of minor connection lags.
 
@@ -53,6 +53,12 @@ The following graphs are of a player with a terminal velocity equal to `3.92 blo
 2. Because it's not as simple as literally replacing `kv` to `kv^2`. Doing so is likely to cause various issues related to entities gaining velocity based on quadratic growth and thus clipping out of reality due to rapid oscillation. Instead, one would need to indulge themselves in differential equations, which was already done by the mod.
 
 ## How do i use this in my mod?
+
+### The Modrinth method:
+
+<details>
+<summary>[ reveal content ]</summary>
+
 
 1. Find the needed version of the library that you want to use on [Modrinth](https://modrinth.com/mod/kv2falloff/versions).
 2. Open version and scroll down until you find `Developer infornation`.
@@ -80,8 +86,35 @@ repositories {
 dependencies {
     implementation include("maven.modrinth:<id1>:<id2>")
 }
-
 ```
+
+</details>
+
+### The local jar method:
+
+<details>
+<summary>[ reveal content ]</summary>
+
+1. Find the needed version of the library that you want to use and download it.
+2. Find a folder in which you will place the jar file in order to use it in the project later. In can be a `libs` folder the root folder of your project.
+3. Add the jar file to your `build.gradle` file as a file dependency.
+
+The `build.gradle` should look something like this:
+
+```gradle
+dependencies {
+    implementation include(files("<path_to_the_kv2falloff_jar_file>"))
+}
+```
+
+</details>
+
+
+
+### Usage in code:
+
+<details>
+<summary>[ reveal content ]</summary>
 
 To use the attributes in code:
 ```java
@@ -93,9 +126,16 @@ public void exampleTickMixin(LivingEntity living) {
 }
 ```
 
-## How do i use this in my mod, but without having to add it as a dependency?
+</details>
 
-If for some reason you must not have a dependency in your project, you can do this as said below, but **it is heavily discouraged**. The library still must be in the players mods folder in order for this to work.
+---
+
+### How do i use this in my mod, but without having to add it as a Gradle dependency?
+
+<details>
+<summary>Don't do this unless you absolutely need to and/or you know what you are doing.</summary>
+
+If for some reason you must not have a dependency in your project, you can do this as said below, but **it is heavily discouraged**. The library still must be in the player's mods folder in order for this to work.
 
 ```java
 public static Holder.@Nullable Reference<Attribute> TERMINAL_VEL = null;
@@ -115,4 +155,7 @@ public void onInitialize() {
     });
 }
 ```
-Again: **don't do this** unless you are required to.
+Again, if you don't know what you are doing: **don't. do. this.**
+
+</details>
+
