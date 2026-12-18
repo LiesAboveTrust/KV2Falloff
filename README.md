@@ -53,4 +53,66 @@ The following graphs are of a player with a terminal velocity equal to `3.92 blo
 2. Because it's not as simple as literally replacing `kv` to `kv^2`. Doing so is likely to cause various issues related to entities gaining velocity based on quadratic growth and thus clipping out of reality due to rapid oscillation. Instead, one would need to indulge themselves in differential equations, which was already done by the mod.
 
 ## How do i use this in my mod?
-todo
+
+1. Find the needed version of the library that you want to use on [Modrinth](https://modrinth.com/mod/kv2falloff/versions).
+2. Open version and scroll down until you find `Developer infornation`.
+3. Follow Modrinth's guide.
+4. (Optional but recommeded) Instead of using `implementation "maven.modrinth:blah:blah"` use `implementation include("maven.modrinth:blah:blah")` to include the library in your mod so players do need to download the library separately.
+
+The `build.gradle` should look something like this:
+
+```gradle
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    implementation include("maven.modrinth:<id1>:<id2>")
+}
+
+```
+
+To use the attributes in code:
+```java
+public void exampleTickMixin(LivingEntity living) {
+  AttributeInstance tv = living.getAttribute(KV2Falloff.TERMINAL_VELOCITY);
+  AttributeInstance lfd = living.getAttribute(KV2Falloff.LIMIT_FALL_DAMAGE);
+
+  // [ append the needed modifiers ]
+}
+```
+
+## How do i use this in my mod, but without having to add it as a dependency?
+
+If for some reason you must not have a dependency in your project, you can do this as said below, but **it is heavily discouraged**. The library still must be in the players mods folder in order for this to work.
+
+```java
+public static Holder.@Nullable Reference<Attribute> TERMINAL_VEL = null;
+public static Holder.@Nullable Reference<Attribute> LIMIT_FALLDAM = null;
+
+@Override
+public void onInitialize() {
+    // Register an event to find the attribute
+    RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, it -> {
+        // Find the needed attributes and store references to them.
+        if (it.is(Identifier.fromNamespaceAndPath("kv2falloff", "terminal_velocity"))) {
+            TERMINAL_VEL = it;
+        }
+        else if (it.is(Identifier.fromNamespaceAndPath("kv2falloff", "limit_fall_damage"))) {
+            LIMIT_FALLDAM = it;
+        }
+    });
+}
+```
+Again: **don't do this** unless you are required to.
