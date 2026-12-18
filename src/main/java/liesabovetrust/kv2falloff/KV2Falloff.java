@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 public class KV2Falloff implements ModInitializer {
 	public static final String MOD_ID = "kv2falloff";
 
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final Holder<Attribute> TERMINAL_VELOCITY = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id("terminal_velocity"), new RangedAttribute(
 			"terminal_velocity",
