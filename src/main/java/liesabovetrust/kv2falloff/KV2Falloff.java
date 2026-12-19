@@ -27,7 +27,7 @@ public class KV2Falloff implements ModInitializer {
 			0,
 			0,
 			Double.MAX_VALUE
-	).setSyncable(false).setSentiment(Attribute.Sentiment.NEGATIVE));
+	).setSyncable(false).setSentiment(Attribute.Sentiment.POSITIVE));
 
 	@Override
 	public void onInitialize() {
