@@ -45,14 +45,14 @@ public abstract class DragOverride_LivingEntityMixin extends Entity implements A
 
     // why do i have to do this, mixinextras?
     @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;shouldDiscardFriction()Z", ordinal = 0), method = "travel")
-    private boolean kv2falloff$shareTrueDeltaY(LivingEntity instance, Operation<Boolean> original, @Local(name = "q") double movementY, @Share("deltaY") LocalDoubleRef deltaY) {
+    private boolean kv2falloff$shareTrueDeltaY(LivingEntity instance, Operation<Boolean> original, @Local(ordinal = 1) double movementY, @Share("deltaY") LocalDoubleRef deltaY) {
         deltaY.set(movementY);
         return original.call(instance);
     }
 
     // Redirect instead of WrapOperation because i can't imagine what other mods will change this line, and even if they do, i have no idea how to make it compatible.
     @Redirect(at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setDeltaMovement(DDD)V", ordinal = 3), method = "travel")
-    private void kv2falloff$changeAirDragFormula(LivingEntity instance, double x, double ___y, double z, @Local(name = "d") double effectiveGravity, @Share("deltaY") LocalDoubleRef movementY) {
+    private void kv2falloff$changeAirDragFormula(LivingEntity instance, double x, double ___y, double z, @Local(ordinal = 0) double effectiveGravity, @Share("deltaY") LocalDoubleRef movementY) {
         double dragged = this.kv2falloff$getDragged(effectiveGravity, movementY.get());
         if (Double.isFinite(dragged)) {
             instance.setDeltaMovement(x, dragged, z);

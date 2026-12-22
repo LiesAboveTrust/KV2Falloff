@@ -16,7 +16,7 @@ public abstract class MakeLessBouncy_SlimeBlockMixin {
     // if you set the terminal velocity to... idk... 100,
     // you will bounce on a slime block for a long, long, long time.
     @ModifyExpressionValue(method = "bounceUp", at = @At(value = "CONSTANT", args = "doubleValue=1.0"))
-    private double kv2falloff$makeBouncyBlocksLessBouncy(double original, @Local(name = "entity", argsOnly = true) Entity entity) {
+    private double kv2falloff$makeBouncyBlocksLessBouncy(double original, @Local(ordinal = 0, argsOnly = true) Entity entity) {
         if (entity instanceof LivingEntity living) {
             AttributeInstance tv = living.getAttribute(KV2Falloff.TERMINAL_VELOCITY);
             if (tv != null && tv.getValue() > 2) {
