@@ -119,10 +119,10 @@ dependencies {
 To use the attributes in code:
 ```java
 public void exampleTickMixin(LivingEntity living) {
-  AttributeInstance tv = living.getAttribute(KV2Falloff.TERMINAL_VELOCITY);
-  AttributeInstance lfd = living.getAttribute(KV2Falloff.LIMIT_FALL_DAMAGE);
+    AttributeInstance tv = living.getAttribute(KV2Falloff.TERMINAL_VELOCITY);
+    AttributeInstance lfd = living.getAttribute(KV2Falloff.LIMIT_FALL_DAMAGE);
 
-  // [ append the needed modifiers ]
+    // [ append the needed modifiers ]
 }
 ```
 
@@ -130,7 +130,7 @@ public void exampleTickMixin(LivingEntity living) {
 
 ---
 
-### How do i use this in my mod, but without having to add it as a Gradle dependency?
+### How to use without declaring a gradle dependency:
 
 <details>
 <summary>Don't do this unless you absolutely need to and/or you know what you are doing.</summary>
