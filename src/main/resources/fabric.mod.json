@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/LiesAboveTrust/kv2falloff"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/kv2falloff/icon.png",
 	"environment": "*",
 	"entrypoints": {
