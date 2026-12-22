@@ -19,7 +19,7 @@ public class KV2Falloff implements ModInitializer {
 			"terminal_velocity",
 			0,       // Note: vanilla Minecraft's terminal velocity is 3.92 blocks per tick. Often it is a good place to start.
 			0,
-			Double.MAX_VALUE 	// values above 5 are not recommended, but why limit the creativity... and chaos.
+			Double.MAX_VALUE 	// values above 5 are not recommended, but why limit the creativity... or the chaos.
 	).setSyncable(true).setSentiment(Attribute.Sentiment.NEUTRAL));
 
 	public static final Holder<Attribute> LIMIT_FALL_DAMAGE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id("limit_fall_damage"), new RangedAttribute(
