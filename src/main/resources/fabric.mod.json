@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/LiesAboveTrust/kv2falloff"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/kv2falloff/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -23,7 +23,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4",
+		"minecraft": "~1.21.1",
 		"java": ">=21",
 		"fabric-api": "*"
 	},

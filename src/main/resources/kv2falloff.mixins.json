@@ -3,7 +3,7 @@
   "package": "liesabovetrust.kv2falloff.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "MakeLessBouncy_EntityMixin",
+    "MakeLessBouncy_SlimeBlockMixin",
     "DragOverride_LivingEntityMixin"
   ],
   "injectors": {

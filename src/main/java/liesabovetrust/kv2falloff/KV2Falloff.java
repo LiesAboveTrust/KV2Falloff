@@ -4,7 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import org.slf4j.Logger;
@@ -22,6 +22,7 @@ public class KV2Falloff implements ModInitializer {
 			Double.MAX_VALUE 	// values above 5 are not recommended, but why limit the creativity... or the chaos.
 	).setSyncable(true).setSentiment(Attribute.Sentiment.NEUTRAL));
 
+	// Keep as double for parity.
 	public static final Holder<Attribute> LIMIT_FALL_DAMAGE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, id("limit_fall_damage"), new RangedAttribute(
 			"limit_fall_damage",
 			0,
@@ -34,7 +35,7 @@ public class KV2Falloff implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 	}
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
